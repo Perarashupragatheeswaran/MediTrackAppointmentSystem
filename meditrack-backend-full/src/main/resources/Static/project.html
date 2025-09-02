@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MediTrack - Appointment Booking</title>
+    <style>
+        body {
+          font-family: Arial, sans-serif;
+          margin: 0;
+          padding: 0;
+          background-color: #f2f2f2;
+        }
+        header {
+          background-color: #008080;
+          color: white;
+          padding: 1rem;
+          text-align: center;
+        }
+        .container {
+          max-width: 500px;
+          margin: 2rem auto;
+          background-color: white;
+          padding: 2rem;
+          border-radius: 10px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        input, select, button {
+          width: 100%;
+          padding: 0.75rem;
+          margin: 0.5rem 0;
+          border-radius: 5px;
+          border: 1px solid #ccc;
+        }
+        button {
+          background-color: #008080;
+          color: white;
+          border: none;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1>MediTrack - Book Appointment</h1>
+</header>
+
+<div class="container">
+    <h3>Register</h3>
+    <input type="text" id="regName" placeholder="Name" />
+    <input type="email" id="regEmail" placeholder="Email" />
+    <input type="password" id="regPassword" placeholder="Password" />
+    <select id="regRole">
+        <option value="PATIENT">Patient</option>
+        <option value="DOCTOR">Doctor</option>
+    </select>
+    <button onclick="register()">Register</button>
+
+    <h3>Login</h3>
+    <input type="email" id="loginEmail" placeholder="Email" />
+    <input type="password" id="loginPassword" placeholder="Password" />
+    <button onclick="login()">Login</button>
+
+    <h3>Book Appointment (Patient)</h3>
+    <input type="text" id="patientName" placeholder="Your Name" />
+    <input type="text" id="doctorName" placeholder="Doctor Name" />
+    <input type="date" id="date" />
+    <input type="time" id="time" />
+    <button onclick="bookAppointment()">Book</button>
+
+    <h3>View Appointments (Doctor)</h3>
+    <input type="text" id="viewDoctorName" placeholder="Doctor Name" />
+    <button onclick="viewAppointments()">View</button>
+    <div id="appointments"></div>
+</div>
+
+<script>
+    const api = "http://localhost:8080/project.html";
+
+    function register() {
+      fetch(`${api}/users/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: document.getElementById("regName").value,
+          email: document.getElementById("regEmail").value,
+          password: document.getElementById("regPassword").value,
+          role: document.getElementById("regRole").value
+        })
+      }).then(res => res.json()).then(data => alert("Registered Successfully!"));
+    }
+
+    function login() {
+      fetch(`${api}/users/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("loginEmail").value,
+          password: document.getElementById("loginPassword").value
+        })
+      }).then(res => res.text()).then(msg => alert(msg));
+    }
+
+    function bookAppointment() {
+      fetch(`${api}/appointments/book`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          patientName: document.getElementById("patientName").value,
+          doctorName: document.getElementById("doctorName").value,
+          date: document.getElementById("date").value,
+          time: document.getElementById("time").value
+        })
+      }).then(res => res.json()).then(data => alert("Appointment booked!"));
+    }
+
+    function viewAppointments() {
+      const name = document.getElementById("viewDoctorName").value;
+      fetch(`${api}/appointments/doctor/${name}`)
+        .then(res => res.json())
+        .then(data => {
+          let html = "<ul>";
+          data.forEach(a => {
+            html += `<li>${a.date} at ${a.time} - ${a.patientName} [${a.status}]</li>`;
+          });
+          html += "</ul>";
+          document.getElementById("appointments").innerHTML = html;
+        });
+    }
+</script>
+</body>
+</html>
