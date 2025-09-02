@@ -1,6 +1,7 @@
 package com.meditrack.controller;
 
-import com.meditrack.entity.User;
+
+import com.meditrack.Entity.User;
 import com.meditrack.service.UserService;
 import org.springframework.web.bind.annotation.*;
 

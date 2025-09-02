@@ -1,6 +1,7 @@
 package com.meditrack.service;
 
-import com.meditrack.entity.Appointment;
+
+import com.meditrack.Entity.Appointment;
 import com.meditrack.repository.AppointmentRepository;
 import org.springframework.stereotype.Service;
 

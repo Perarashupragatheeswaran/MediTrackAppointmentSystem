@@ -1,6 +1,7 @@
 package com.meditrack.service;
 
-import com.meditrack.entity.User;
+
+import com.meditrack.Entity.User;
 import com.meditrack.repository.UserRepository;
 import org.springframework.stereotype.Service;
 

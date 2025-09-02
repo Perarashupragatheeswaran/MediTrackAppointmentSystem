@@ -1,4 +1,4 @@
-package com.meditrack.entity;
+package com.meditrack.Entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDate;

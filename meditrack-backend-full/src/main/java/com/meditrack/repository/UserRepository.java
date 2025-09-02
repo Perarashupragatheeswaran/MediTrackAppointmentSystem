@@ -1,6 +1,7 @@
 package com.meditrack.repository;
 
-import com.meditrack.entity.User;
+
+import com.meditrack.Entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRepository extends JpaRepository<User, Long> {

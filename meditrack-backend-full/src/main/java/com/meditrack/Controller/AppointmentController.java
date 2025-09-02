@@ -1,6 +1,7 @@
-package com.meditrack.controller;
+package com.meditrack.Controller;
 
-import com.meditrack.entity.Appointment;
+
+import com.meditrack.Entity.Appointment;
 import com.meditrack.service.AppointmentService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
